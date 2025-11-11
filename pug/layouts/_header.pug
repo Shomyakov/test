@@ -1,0 +1,8 @@
+mixin header(pathDir)
+    header(class="@container shrink-0")
+        div(class="w-full h-18 flex items-center justify-between gap-8 p-4")
+            a(class="shrink-0 w-max h-10", href="/")
+                img(src=`${pathDir}/assets/Logo2.webp`, alt="лого", class="w-full h-full object-contain", fetchpriority="high")
+            nav(class=" p-1 px-4 flex items-center gap-4")
+                a(href="/", class="font-Manrope font-semibold text-gray-500 text-base hover:text-primary") Контакты
+                a(href="tel:+74997559521", class="font-Manrope font-semibold text-lg text-transparent bg-linear-(--gr-primary) bg-clip-text") +7 499 755 95 21

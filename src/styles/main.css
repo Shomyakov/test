@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@plugin 'tailwind-scrollbar' {
+    nocompatible: true;
+    preferredStrategy: 'pseudoelements';
+}
+
+
+@font-face {
+    src: url('/src/fonts/Manrope-Regular.ttf') format("truetype");
+    font-family: 'Manrope';
+    font-weight: 400;
+}
+
+@font-face {
+    src: url('/src/fonts/Manrope-Medium.ttf') format("truetype");
+    font-family: 'Manrope';
+    font-weight: 500;
+}
+
+@font-face {
+    src: url('/src/fonts/Manrope-SemiBold.ttf') format("truetype");
+    font-family: 'Manrope';
+    font-weight: 600;
+}
+
+@font-face {
+    src: url('/src/fonts/Manrope-Bold.ttf') format("truetype");
+    font-family: 'Manrope';
+    font-weight: 700;
+}
+
+@theme {
+    --font-Manrope: "Manrope", "sans-serif";
+
+    --breakpoint-xs: 20rem;
+    --breakpoint-2xl: 90rem;
+    --breakpoint-3xl: 113.75rem;
+
+    --color-primary: oklch(43.86% 0.1352 258.94);
+    --gr-primary: 94deg, rgb(60, 91, 160) 0%, rgb(10, 60, 236) 67%, rgb(0, 88, 255) 100%;
+    --color-canvas: oklch(98.37% 0.0051 247.88);
+    --widgets: 26rem;
+}
+
+
+@layer base {}
+
+@layer components {}
+
+@utility scrollbar-hidden {
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}

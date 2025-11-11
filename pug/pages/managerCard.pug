@@ -1,0 +1,114 @@
+extends ../layouts/_layout.pug
+include ../layouts/_head.pug
+include ../layouts/_header.pug
+
+
+block scripts
+    - var path = "./src"
+    script(src=`${path}/libs/tooltip/popper.min.js`)
+    script(src=`${path}/libs/tooltip/tippy-bundle.umd.min.js`)
+    script(src=`${path}/db/users.js`)
+    script(src=`${path}/db/departments.js`)
+    script(src=`${path}/db/years.js`)
+    script(src=`${path}/db/colors.js`)
+    script(src=`${path}/db/status.js`)
+    script(src=`${path}/modules/dialogManager.js`)
+    script(src=`${path}/modules/selects.js`)
+    script(src=`${path}/js/managerCard/index.js`)
+
+
+
+block head
+    - var path = "./src"
+    +head('Карточка руководителя - adamweb', '')
+    link(rel="stylesheet", href=`${path}/styles/styles.css`)
+
+
+block content
+    - var path = "./src"
+    +header(path)
+    main(class="p-4 pt-0")
+        div(class="rounded-2xl bg-canvas overflow-hidden w-full h-full max-h-[calc(100vh-6rem)] relative border border-gray-200 shadow-lg px-6 py-8 grid grid-rows-[1fr] gap-10")
+            div(class='w-full h-full rounded-lg overflow-auto scrollbar scrollbar-w-2 scrollbar-h-2 scrollbar-thumb-primary scrollbar-thumb-rounded-lg scrollbar-track-rounded-lg scrollbar-track-gray-200')
+                div(class="grid grid-cols-[1fr_1fr] grid-rows-[1fr] h-full gap-11 w-full pb-1 pr-1")
+                    div(canvasBody="", class="flex flex-col gap-6 w-max ")
+                        div(calendarHeader="", class="grid grid-cols-[auto_1fr_auto] gap-4 items-center")
+                            button(type="button", class="flex items-center gap-2 border-2 border-primary px-4 py-2 rounded-lg cursor-pointer", btn-year="prev") 
+                                svg(width="24", height="24", viewBox="0 0 32 32", fill="none", xmlns="http://www.w3.org/2000/svg", class="fill-black")
+                                    path(d="M20.7076 25.2925C20.8005 25.3854 20.8742 25.4957 20.9244 25.6171C20.9747 25.7385 21.0006 25.8686 21.0006 26C21.0006 26.1314 20.9747 26.2615 20.9244 26.3829C20.8742 26.5043 20.8005 26.6146 20.7076 26.7075C20.6146 26.8004 20.5043 26.8741 20.383 26.9244C20.2616 26.9747 20.1314 27.0006 20.0001 27.0006C19.8687 27.0006 19.7386 26.9747 19.6172 26.9244C19.4958 26.8741 19.3855 26.8004 19.2926 26.7075L9.29255 16.7075C9.19958 16.6146 9.12582 16.5043 9.07549 16.3829C9.02517 16.2615 8.99927 16.1314 8.99927 16C8.99927 15.8686 9.02517 15.7385 9.07549 15.6171C9.12582 15.4957 9.19958 15.3854 9.29255 15.2925L19.2926 5.29251C19.4802 5.10487 19.7347 4.99945 20.0001 4.99945C20.2654 4.99945 20.5199 5.10487 20.7076 5.29251C20.8952 5.48015 21.0006 5.73464 21.0006 6.00001C21.0006 6.26537 20.8952 6.51987 20.7076 6.70751L11.4138 16L20.7076 25.2925Z", fill="")
+                                p(title="",class="font-Manrope font-normal text-black text-base") 2024
+                            p(titleHeader="", class="font-Manrope font-normal text-black text-lg text-center") 2025
+                            button(type="button", class="flex items-center gap-2 border-2 border-primary px-4 py-2 rounded-lg cursor-pointer", btn-year="next") 
+                                p(title="", class="font-Manrope font-normal text-black text-base") 2026
+                                svg(width="24", height="24", viewBox="0 0 32 32", fill="none", xmlns="http://www.w3.org/2000/svg", class="fill-black")
+                                    path(d="M22.7074 16.7075L12.7074 26.7075C12.6145 26.8004 12.5042 26.8741 12.3828 26.9244C12.2614 26.9747 12.1313 27.0006 11.9999 27.0006C11.8686 27.0006 11.7384 26.9747 11.617 26.9244C11.4957 26.8741 11.3854 26.8004 11.2924 26.7075C11.1995 26.6146 11.1258 26.5043 11.0756 26.3829C11.0253 26.2615 10.9994 26.1314 10.9994 26C10.9994 25.8686 11.0253 25.7385 11.0756 25.6171C11.1258 25.4957 11.1995 25.3854 11.2924 25.2925L20.5862 16L11.2924 6.70751C11.1048 6.51987 10.9994 6.26537 10.9994 6.00001C10.9994 5.73464 11.1048 5.48015 11.2924 5.29251C11.4801 5.10487 11.7346 4.99945 11.9999 4.99945C12.2653 4.99945 12.5198 5.10487 12.7074 5.29251L22.7074 15.2925C22.8004 15.3854 22.8742 15.4957 22.9245 15.6171C22.9748 15.7385 23.0007 15.8686 23.0007 16C23.0007 16.1314 22.9748 16.2615 22.9245 16.3829C22.8742 16.5043 22.8004 16.6146 22.7074 16.7075Z", fill="")
+                        div(calendar="", class="grid grid-cols-4 gap-4 w-max min-h-[40rem]")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Январь
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="1")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Февраль
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="2")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Март
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="3")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Апрель
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="4")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Май
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="5")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Июнь
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="6")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Июль
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="7")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Август
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="8")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Сентябрь
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="9")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Октябрь
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="10")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Ноябрь
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="11")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Декабрь
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="12")
+                        div(class="flex flex-col gap-4 w-full p-4 rounded-lg shadow-md bg-white")
+                            p(class="font-Manrope font-normal text-lg text-black ") Легенда
+                            div(class="flex flex-col gap-4")
+                                div(class="flex items-center gap-2")
+                                    div(class="w-6 h-6 border border-gray-200 rounded-md flex items-center justify-center" , style="background: linear-gradient(to right, rgb(255, 141, 0) 50%, rgb(38, 209, 227) 50%)")
+                                        p(class="font-Manrope font-normal text-sm cursor-default text-white") 12
+                                    p(class="font-Manrope font-normal text-base text-black") - дни пересекаются у 2-х сотрудников
+                                div(class="flex items-center gap-2")
+                                    div(class="w-6 h-6 border border-gray-200 rounded-md flex items-center justify-center ", style="background: conic-gradient(rgb(41, 211, 78) 0%, rgb(41, 211, 78) 33.33%, rgb(241, 216, 30) 33.33%, rgb(241, 216, 30) 66.66%, rgb(96, 125, 139) 66.66%, rgb(96, 125, 139) 100%)")
+                                        p(class="font-Manrope font-normal text-sm cursor-default text-white") 12
+                                    p(class="font-Manrope font-normal text-base text-black") - дни пересекаются у 3-х сотрудников.
+                                div(class="flex items-center gap-2")
+                                    div(class="w-6 h-6 border border-gray-200 rounded-md flex items-center justify-center bg-red-500")
+                                        p(class="font-Manrope font-normal text-sm cursor-default text-white") 12
+                                    p(class="font-Manrope font-normal text-base text-black") - дни с пересекающими отпусками от 4 сотрудников.
+                    div(widgets="", class="flex flex-col h-full gap-4 w-full")
+                        div(class="flex flex-col gap-4 min-w-80 w-full h-full p-4 rounded-lg shadow-md bg-white")
+                            p(class="font-Manrope font-normal text-lg text-black ") Сотрудники
+                            div(data-users="", class="pr-4 h-auto overflow-y-auto flex flex-col gap-4 scrollbar scrollbar-w-2 scrollbar-h-2 scrollbar-thumb-primary scrollbar-thumb-rounded-lg scrollbar-track-rounded-lg scrollbar-track-gray-200")
+                                template()
+                                    div(class="cursor-pointer relative w-full border-b border-gray-200 pb-2 flex flex-col gap-2", data-usercard="")
+                                        div(class="grid xs:grid-cols-[auto_1fr] 3xl:grid-cols-[auto_1fr_9rem] items-center gap-4 ")
+                                            div(class="relative")
+                                                img(src="",class="rounded-full w-12 h-max aspect-square shrink-0", field="photo", alt="", srcset="")
+                                                div(class="w-4 h-4 border border-gray-200 rounded-md absolute right-0 bottom-0 hidden", data-color="")
+                                            div(class="xs:flex xs:flex-wrap 3xl:grid 3xl:grid-cols-[12rem_1fr] items-center gap-2")
+                                                div(class="flex flex-col w-auto")
+                                                    p(class="font-Manrope font-normal text-black text-base ", field="fio")
+                                                    p(class="font-Manrope font-normal text-sm text-gray-400 ", field="jobTitle")
+                                                div(class="xs:flex 3xl:grid xs:flex-wrap 3xl:grid-cols-4 gap-x-3 gap-y-2 w-auto " date-periods="")
+                                            div(class="flex xs:col-span-2 xs:flex-row-reverse xs:justify-between 3xl:flex-col 3xl:col-span-1 3xl:justify-start " field="detail")
+                                                p(class="font-Manrope font-semibold text-primary text-base text-end" data-count="") 0 дн
+

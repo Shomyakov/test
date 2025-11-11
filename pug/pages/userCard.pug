@@ -1,0 +1,215 @@
+extends ../layouts/_layout.pug
+include ../layouts/_head.pug
+include ../layouts/_header.pug
+
+
+block scripts
+    - var path = "./src"
+    script(src=`${path}/libs/tooltip/popper.min.js`)
+    script(src=`${path}/libs/tooltip/tippy-bundle.umd.min.js`)
+    script(src=`${path}/db/users.js`)
+    script(src=`${path}/db/departments.js`)
+    script(src=`${path}/db/years.js`)
+    script(src=`${path}/db/status.js`)
+    script(src=`${path}/modules/dialogManager.js`)
+    script(src=`${path}/modules/selects.js`)
+    script(src=`${path}/js/userCard/index.js`)
+
+
+
+block head
+    - var path = "./src"
+    +head('Карточка сотрудника - adamweb', '')
+    link(rel="stylesheet", href=`${path}/styles/styles.css`)
+
+
+block content
+    - var path = "./src"
+    +header(path)
+    main(class="p-4 pt-0")
+        div(class="rounded-2xl bg-canvas overflow-hidden w-full h-full max-h-[calc(100vh-6rem)] relative border border-gray-200 shadow-lg px-6 py-8 grid grid-rows-[1fr] gap-10")
+            div(class='w-full h-full rounded-lg overflow-auto scrollbar scrollbar-w-2 scrollbar-h-2 scrollbar-thumb-primary scrollbar-thumb-rounded-lg scrollbar-track-rounded-lg scrollbar-track-gray-200')
+                div(class="grid grid-cols-[1fr_auto] grid-rows-[1fr] gap-11 w-full")
+                    div(canvasBody="", class="flex flex-col gap-6 w-max ")
+                        div(calendarHeader="", class="grid grid-cols-[auto_1fr_auto] gap-4 items-center")
+                            button(type="button", class="flex items-center gap-2 border-2 border-primary px-4 py-2 rounded-lg cursor-pointer", btn-year="prev") 
+                                svg(width="24", height="24", viewBox="0 0 32 32", fill="none", xmlns="http://www.w3.org/2000/svg", class="fill-black")
+                                    path(d="M20.7076 25.2925C20.8005 25.3854 20.8742 25.4957 20.9244 25.6171C20.9747 25.7385 21.0006 25.8686 21.0006 26C21.0006 26.1314 20.9747 26.2615 20.9244 26.3829C20.8742 26.5043 20.8005 26.6146 20.7076 26.7075C20.6146 26.8004 20.5043 26.8741 20.383 26.9244C20.2616 26.9747 20.1314 27.0006 20.0001 27.0006C19.8687 27.0006 19.7386 26.9747 19.6172 26.9244C19.4958 26.8741 19.3855 26.8004 19.2926 26.7075L9.29255 16.7075C9.19958 16.6146 9.12582 16.5043 9.07549 16.3829C9.02517 16.2615 8.99927 16.1314 8.99927 16C8.99927 15.8686 9.02517 15.7385 9.07549 15.6171C9.12582 15.4957 9.19958 15.3854 9.29255 15.2925L19.2926 5.29251C19.4802 5.10487 19.7347 4.99945 20.0001 4.99945C20.2654 4.99945 20.5199 5.10487 20.7076 5.29251C20.8952 5.48015 21.0006 5.73464 21.0006 6.00001C21.0006 6.26537 20.8952 6.51987 20.7076 6.70751L11.4138 16L20.7076 25.2925Z", fill="")
+                                p(title="",class="font-Manrope font-normal text-black text-base") 2024
+                            p(titleHeader="", class="font-Manrope font-normal text-black text-lg text-center") 2025
+                            button(type="button", class="flex items-center gap-2 border-2 border-primary px-4 py-2 rounded-lg cursor-pointer", btn-year="next") 
+                                p(title="", class="font-Manrope font-normal text-black text-base") 2026
+                                svg(width="24", height="24", viewBox="0 0 32 32", fill="none", xmlns="http://www.w3.org/2000/svg", class="fill-black")
+                                    path(d="M22.7074 16.7075L12.7074 26.7075C12.6145 26.8004 12.5042 26.8741 12.3828 26.9244C12.2614 26.9747 12.1313 27.0006 11.9999 27.0006C11.8686 27.0006 11.7384 26.9747 11.617 26.9244C11.4957 26.8741 11.3854 26.8004 11.2924 26.7075C11.1995 26.6146 11.1258 26.5043 11.0756 26.3829C11.0253 26.2615 10.9994 26.1314 10.9994 26C10.9994 25.8686 11.0253 25.7385 11.0756 25.6171C11.1258 25.4957 11.1995 25.3854 11.2924 25.2925L20.5862 16L11.2924 6.70751C11.1048 6.51987 10.9994 6.26537 10.9994 6.00001C10.9994 5.73464 11.1048 5.48015 11.2924 5.29251C11.4801 5.10487 11.7346 4.99945 11.9999 4.99945C12.2653 4.99945 12.5198 5.10487 12.7074 5.29251L22.7074 15.2925C22.8004 15.3854 22.8742 15.4957 22.9245 15.6171C22.9748 15.7385 23.0007 15.8686 23.0007 16C23.0007 16.1314 22.9748 16.2615 22.9245 16.3829C22.8742 16.5043 22.8004 16.6146 22.7074 16.7075Z", fill="")
+                        div(calendar="", class="grid grid-cols-4 gap-4 w-max")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Январь
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="1")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Февраль
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="2")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Март
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="3")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Апрель
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="4")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Май
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="5")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Июнь
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="6")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Июль
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="7")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Август
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="8")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Сентябрь
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="9")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Октябрь
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="10")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Ноябрь
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="11")
+                            div(class="flex flex-col gap-4 w-56")
+                                p(class="font-Manrope font-normal text-lg text-gray-400 text-center") Декабрь
+                                div(class="grid grid-cols-7 gap-2 min-w-28", month="12")
+                    div(widgets="", class="flex xs:flex-col 2xl:flex-row 2xl:flex-wrap h-full gap-4 xs:w-full 2xl:w-full")
+                        div(class="flex flex-col gap-6 xs:w-full 3xl:w-(--widgets) h-96 p-4 rounded-lg shadow-md bg-white")
+                            div(class="xs:flex xs:flex-wrap 3xl:grid 3xl:grid-cols-[1fr_auto] gap-4 ")
+                                div(userCard="", class="flex gap-4 group cursor-pointer relative w-full")
+                                    img(field="photo", class="rounded-full w-12 h-max aspect-square shrink-0" src=`${path}/assets/stub.jpg`)
+                                    div(class="flex flex-col gap-1")
+                                        p(field="fio", class="font-Manrope font-normal text-black text-base group-hover:text-primary") Пользователь
+                                        p(field="jobTitle", class="font-Manrope font-normal text-sm text-gray-400 ") должность
+                                    a(field="link", href="#", class="absolute left-0 top-0 inset-0 ")
+                                a(linkGeneralSchedule="", href="#",target="_blank", class="h-max w-max p-2 rounded-lg border-2 border-primary shadow-xs font-Manrope font-normal text-sm px-2 py-1 text-center text-black flex items-center gap-2") 
+                                    | Общий график
+                                    svg(width="18", height="18", viewBox="0 0 32 32", fill="none", xmlns="http://www.w3.org/2000/svg", class="fill-black shrink-0")
+                                        path(d="M28 13C28 13.2652 27.8946 13.5196 27.7071 13.7071C27.5196 13.8946 27.2652 14 27 14C26.7348 14 26.4804 13.8946 26.2929 13.7071C26.1054 13.5196 26 13.2652 26 13V7.415L17.7087 15.7075C17.5211 15.8951 17.2666 16.0006 17.0012 16.0006C16.7359 16.0006 16.4814 15.8951 16.2938 15.7075C16.1061 15.5199 16.0007 15.2654 16.0007 15C16.0007 14.7346 16.1061 14.4801 16.2938 14.2925L24.585 6H19C18.7348 6 18.4804 5.89464 18.2929 5.70711C18.1054 5.51957 18 5.26522 18 5C18 4.73478 18.1054 4.48043 18.2929 4.29289C18.4804 4.10536 18.7348 4 19 4H27C27.2652 4 27.5196 4.10536 27.7071 4.29289C27.8946 4.48043 28 4.73478 28 5V13ZM23 16C22.7348 16 22.4804 16.1054 22.2929 16.2929C22.1054 16.4804 22 16.7348 22 17V26H6V10H15C15.2652 10 15.5196 9.89464 15.7071 9.70711C15.8946 9.51957 16 9.26522 16 9C16 8.73478 15.8946 8.48043 15.7071 8.29289C15.5196 8.10536 15.2652 8 15 8H6C5.46957 8 4.96086 8.21071 4.58579 8.58579C4.21071 8.96086 4 9.46957 4 10V26C4 26.5304 4.21071 27.0391 4.58579 27.4142C4.96086 27.7893 5.46957 28 6 28H22C22.5304 28 23.0391 27.7893 23.4142 27.4142C23.7893 27.0391 24 26.5304 24 26V17C24 16.7348 23.8946 16.4804 23.7071 16.2929C23.5196 16.1054 23.2652 16 23 16Z")
+                            div(class="flex items-center space-x-4")
+                                // Переключатель
+                                label(class="relative inline-flex items-center cursor-pointer gap-2")
+                                    input(type="checkbox", class="sr-only peer", checked, btn="distributionMode")
+                                    div(class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600")
+                                    span(class="peer-checked:hidden") Прошлый год
+                                    span(class="hidden peer-checked:block") Текущий год
+                            div(class="flex flex-col gap-4 grow overflow-y-auto scrollbar scrollbar-w-2 scrollbar-h-2 pr-4 scrollbar-thumb-primary scrollbar-thumb-rounded-lg scrollbar-track-rounded-lg scrollbar-track-gray-200")
+                                div(class="flex flex-col")
+                                    div(class="grid grid-cols-[1fr_auto] items-center gap-2")
+                                        p(class="font-Manrope font-normal text-base text-black ") Дней отпуска в этом году 
+                                        p(field="balanceTotal", class="font-Manrope font-semibold text-base text-black ") 0
+                                    div(class="flex flex-col pl-4")
+                                        div(class="grid grid-cols-[1fr_auto] items-center gap-2")
+                                            p(class="font-Manrope font-normal text-sm text-black ") Остаток с прошлого года
+                                            p(field="balanceDaysLastYear", class="font-Manrope font-semibold text-sm text-black ") 0
+                                        div(class="grid grid-cols-[1fr_auto] items-center gap-2")
+                                            p(class="font-Manrope font-normal text-sm text-black ") Текущий год
+                                            p(field="balanceCurrentYear", class="font-Manrope font-semibold text-sm text-black ") 0
+                                div(class="flex flex-col")
+                                    div(class="grid grid-cols-[1fr_auto] items-center gap-2")
+                                        p(class="font-Manrope font-normal text-base text-black ") Распределенно
+                                        p(field="distributedTotal", class="font-Manrope font-semibold text-base text-black ") 0
+                                    div(class="flex flex-col pl-4")
+                                        div(class="grid grid-cols-[1fr_auto] items-center gap-2")
+                                            p(class="font-Manrope font-normal text-sm text-black ") С прошлого года
+                                            p(field="distributedBalanceLastYear", class="font-Manrope font-semibold text-sm text-black ") 0
+                                        div(class="grid grid-cols-[1fr_auto] items-center gap-2")
+                                            p(class="font-Manrope font-normal text-sm text-black ") Текущий год
+                                            p(field="distributedBalanceCurrentYear", class="font-Manrope font-semibold text-sm text-black ") 0
+                                div(class="flex flex-col")
+                                    div(class="grid grid-cols-[1fr_auto] items-center gap-2")
+                                        p(class="font-Manrope font-normal text-base text-black ") Не распределенно
+                                        p(field="notDistributedTotal", class="font-Manrope font-semibold text-base text-red-400 ") 0
+                                    div(class="flex flex-col pl-4")
+                                        div(class="grid grid-cols-[1fr_auto] items-center gap-2")
+                                            p(class="font-Manrope font-normal text-sm text-black ") С прошлого года
+                                            p(field="notDistributedBalanceLastYear", class="font-Manrope font-semibold text-sm text-black ") 0
+                                        div(class="grid grid-cols-[1fr_auto] items-center gap-2")
+                                            p(class="font-Manrope font-normal text-sm text-black ") Текущий год
+                                            p(field="notDistributedBalanceCurrentYear", class="font-Manrope font-semibold text-sm text-black ") 0
+                        div(class="flex flex-col gap-4 xs:w-full 3xl:w-(--widgets) h-96 p-4 rounded-lg shadow-md bg-white")
+                            div(class="flex flex-wrap gap-4 justify-between")
+                                p(class="font-Manrope font-normal text-lg text-black ") История согласования
+                                a(approveModal="", href="#", class="rounded-lg border-2 bg-green-400 shadow-xs font-Manrope font-normal text-base px-4 py-1 text-center text-white hidden") Согласовать
+                            div(history="", class="flex flex-col overflow-auto gap-4 h-full pr-4 relative scrollbar scrollbar-w-2 scrollbar-h-2 scrollbar-thumb-primary scrollbar-thumb-rounded-lg scrollbar-track-rounded-lg scrollbar-track-gray-200")
+                                template(itemsTemplate="")
+                                    div(historyCard="", class="flex flex-col gap-2 border-b border-gray-200 pb-2")
+                                        div(class="flex items-center gap-2 justify-between")
+                                            p(field="status", class="cursor-default font-Manrope font-normal text-sm rounded-md p-1 text-white shrink-0") Статус
+                                            p(field="date", class="font-Manrope font-normal text-sm text-gray-500") Дата
+                                        div(comment="", class="hidden flex-col")
+                                            p(class="font-Manrope font-normal text-sm text-gray-500") Комментарий
+                                            p(field="comment",class="font-Manrope font-normal text-black text-base")
+                            button(approve="", type="button", class="rounded-lg bg-green-400 shadow-xs text-white font-Manrope font-normal text-base px-4 py-2 cursor-pointer hidden") Согласовать
+                        div(class="flex flex-col gap-4 xs:w-full 3xl:w-(--widgets) h-96 p-4 rounded-lg shadow-md bg-white")
+                            p(class="font-Manrope font-normal text-lg text-black ") Текущий график отпусков
+                            div(reservationList="",class="flex flex-col overflow-auto gap-4 h-full relative scrollbar scrollbar-w-2 scrollbar-h-2 scrollbar-thumb-primary scrollbar-thumb-rounded-lg scrollbar-track-rounded-lg scrollbar-track-gray-200")
+                                template(itemsTemplate="")
+                                    div(reservationCard="", class="flex items-center gap-2 border-b border-gray-200 pb-2 justify-between")
+                                        p(field="date", class="font-Manrope font-normal text-sm text-gray-500") Дата
+                        div(class="flex flex-col gap-4 xs:w-full 3xl:w-(--widgets) h-96 p-4 rounded-lg shadow-md bg-white")
+                            p(class="font-Manrope font-normal text-lg text-black ") Правила
+                            div(class="overflow-auto h-auto grow pr-4 scrollbar scrollbar-w-2 scrollbar-h-2 scrollbar-thumb-primary scrollbar-thumb-rounded-lg scrollbar-track-rounded-lg scrollbar-track-gray-200")
+                                ul(class="list-decimal pl-4")
+                                    li(class=" marker:text-black pb-2")
+                                        p(class="font-Manrope font-normal text-base text-black") Все дни должны быть запланированы
+                                    li(class=" marker:text-black pb-2")
+                                        p(class="font-Manrope font-normal text-base text-black") Один отпуск должен составлять не менее 14 календарных дней без учета праздничных дней.
+                                        ul(class="list-decimal pl-4")
+                                            li(class=" marker:text-black")
+                                                p(class="font-Manrope font-normal text-base text-black") Если в ваш отпуск входят праздничные, то нужно добавить кол-во  дней отпуска равных кол-ву праздничных дней. В фактическую калькуляцию не будут входить праздничные дни.
+                                    li(class=" marker:text-black pb-2")
+                                        p(class="font-Manrope font-normal text-base text-black") Остальные дни отпуска планируются со след. Правилами:
+                                        ul(class="list-decimal pl-4")
+                                            li(class=" marker:text-black")
+                                                p(class="font-Manrope font-normal text-base text-black") Если вы планируете отпуск в пн или в пт, то в него обязательно включаются выходные и минимальное кол-во дней составит 3 дня с пт по вс или с сб по пн. 
+                                            li(class=" marker:text-black")
+                                                p(class="font-Manrope font-normal text-base text-black") Если вы планируете отпуск с пн по пт, то обязательно включаются выходные.
+                                    li(class=" marker:text-black pb-2")
+                                            p(class="font-Manrope font-normal text-base text-black") Остатки дней с прошлого года (если такие есть), также должны быть запланированы в полном объеме. 
+                                            ul(class="list-decimal pl-4")
+                                                li(class=" marker:text-black")
+                                                    p(class="font-Manrope font-normal text-base text-black") Обращаем ваше внимание, что остатки дней не переносятся в течение года и фиксируются в графике как обязательные.
+                                    li(class="marker:text-black pb-2")
+                                        p(class="font-Manrope font-normal text-base text-black") Если график не заполнен сотрудником, то работодатель оставляет за собой право, заполнить его автоматически согласно свободным временным слотам по команде.
+    dialog(class="mx-auto top-[20vh] outline-0", aria-modal="false", typeForm="info")
+        div(class="grid grid-rows-[auto_1fr] gap-4 h-max pb-4 xs:w-full lg:w-3xl bg-white rounded-lg shadow-lg border border-gray-200")
+            div(dialogHeader="", class="w-full h-12 flex items-center justify-end bg-primary rounded-t-lg p-2")
+                svg(dialogClose="", width="24", height="24", viewBox="0 0 32 32", fill="none", xmlns="http://www.w3.org/2000/svg", class="stroke-white cursor-pointer")
+                    path(d="M25 7L7 25", stroke="", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
+                    path(d="M25 25L7 7", stroke="", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
+            div(class="p-4 w-full h-full overflow-hidden overflow-y-auto scrollbar scrollbar-w-2 scrollbar-h-2 scrollbar-thumb-primary scrollbar-thumb-rounded-lg scrollbar-track-rounded-lg scrollbar-track-gray-200")
+                div(dialogBody="", class="h-auto")
+                    p(class="font-Manrope font-normal text-black text-base text-center")
+    dialog(class="absolute left-[50%] top-[20vh] transform -translate-x-1/2 translate-y-0 outline-0", aria-modal="false", typeForm="approve")
+        div(class="grid grid-rows-[auto_1fr] gap-4 h-max min-w-96  bg-white rounded-lg shadow-lg border border-gray-200")
+            div(dialogHeader="", class="w-full h-12 flex items-center justify-between bg-primary rounded-t-lg p-2 cursor-move")
+                p(class="font-Manrope font-semibold text-white text-base ") Согласуйте график отпусков
+                svg(dialogClose="", width="24", height="24", viewBox="0 0 32 32", fill="none", xmlns="http://www.w3.org/2000/svg", class="stroke-white cursor-pointer")
+                    path(d="M25 7L7 25", stroke="", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
+                    path(d="M25 25L7 7", stroke="", stroke-width="2", stroke-linecap="round", stroke-linejoin="round")
+            div(class="w-full h-full overflow-hidden overflow-y-auto scrollbar scrollbar-w-2 scrollbar-h-2 scrollbar-thumb-primary scrollbar-thumb-rounded-lg scrollbar-track-rounded-lg scrollbar-track-gray-200")
+                div(dialogBody="", class="flex flex-col gap-8")
+                    template(itemsTemplate="")
+                        div(approvesItem="", class="w-full min-h-8 p-4 flex flex-col gap-4")
+                            div(userCard="", class="flex items-center gap-4 w-full text-xl relative group")
+                                img(class=" w-8 h-8 rounded-full object-cover", alt="фото сотрудника", src=`${path}/assets/stub.jpg`)
+                                div(class="flex flex-col")
+                                    p(class="font-Manrope font-normal text-base text-black group-hover:text-primary", field="fio")
+                                a(class="absolute inset-0 left-0 top-0 outline-0", href="#")
+                            div(reserved="",class="flex flex-col gap-4")
+                                div(reservedBody="", class="grid grid-cols-2 gap-2")
+                                    template(reservedTemplate="")
+                                        div(reservationCard="", class="flex items-center gap-2 justify-between")
+                                            p(field="date", class="font-Manrope font-normal text-sm text-gray-500") Дата
+                                div(reservedBtns="", class="flex gap-4 justify-end")
+                                    button(btn="cancel", type="button", class="rounded-lg bg-red-400 shadow-xs text-white font-Manrope font-normal text-base px-4 py-2 cursor-pointer") Отказать
+                                    button(btn="approve", type="button", class="rounded-lg bg-green-400 shadow-xs text-white font-Manrope font-normal text-base px-4 py-2 cursor-pointer") Согласовать
+                            div(cancelForm="", class=" flex-col gap-4 hidden")
+                                textarea(name="", class="w-full transition transition-timing-productive duration-300 border border-gray-400 rounded-lg py-2 px-3 shadow-custom-1 bg-white min-h-[4.75rem] hover:border-green-500 focus:transition-timing-focus focus:border-green-300 focus:shadow-custom-8 disabled:bg-[#f6f6f7] disabled:text-gray-400 disabled:border-gray-400 disabled:shadow-none", placeholder="Введите текст ...") 
+                                button(btn="send", type="button", class="rounded-lg bg-green-400 shadow-xs text-white font-Manrope font-normal text-base px-4 py-2 cursor-pointer") Отправить

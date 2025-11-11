@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="shortcut icon" href="/src/assets/favicon.ico" type="image/x-icon"/>
+    <title>Карточка руководителя - adamweb</title>
+    <meta name="description" content=""/>
+    <link rel="stylesheet" href="./src/styles/styles.css">
+  </head>
+  <body class="bg-white w-screen h-screen overflow-hidden relative grid grid-rows-[auto_1fr]">
+    <header class="@container shrink-0">
+      <div class="w-full h-18 flex items-center justify-between gap-8 p-4"><a class="shrink-0 w-max h-10" href="/"><img class="w-full h-full object-contain" src="./src/assets/Logo2.webp" alt="лого" fetchpriority="high"/></a>
+        <nav class=" p-1 px-4 flex items-center gap-4"><a class="font-Manrope font-semibold text-gray-500 text-base hover:text-primary" href="/">Контакты</a><a class="font-Manrope font-semibold text-lg text-transparent bg-linear-(--gr-primary) bg-clip-text" href="tel:+74997559521">+7 499 755 95 21</a></nav>
+      </div>
+    </header>
+    <main class="p-4 pt-0">
+      <div class="rounded-2xl bg-canvas overflow-hidden w-full h-full max-h-[calc(100vh-6rem)] relative border border-gray-200 shadow-lg px-6 py-8 grid grid-rows-[1fr] gap-10">
+        <div class="w-full h-full rounded-lg overflow-auto scrollbar scrollbar-w-2 scrollbar-h-2 scrollbar-thumb-primary scrollbar-thumb-rounded-lg scrollbar-track-rounded-lg scrollbar-track-gray-200">
+          <div class="grid grid-cols-[1fr_1fr] grid-rows-[1fr] h-full gap-11 w-full pb-1 pr-1">
+            <div class="flex flex-col gap-6 w-max " canvasBody="">
+              <div class="grid grid-cols-[auto_1fr_auto] gap-4 items-center" calendarHeader="">
+                <button class="flex items-center gap-2 border-2 border-primary px-4 py-2 rounded-lg cursor-pointer" type="button" btn-year="prev"> 
+                  <svg class="fill-black" width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.7076 25.2925C20.8005 25.3854 20.8742 25.4957 20.9244 25.6171C20.9747 25.7385 21.0006 25.8686 21.0006 26C21.0006 26.1314 20.9747 26.2615 20.9244 26.3829C20.8742 26.5043 20.8005 26.6146 20.7076 26.7075C20.6146 26.8004 20.5043 26.8741 20.383 26.9244C20.2616 26.9747 20.1314 27.0006 20.0001 27.0006C19.8687 27.0006 19.7386 26.9747 19.6172 26.9244C19.4958 26.8741 19.3855 26.8004 19.2926 26.7075L9.29255 16.7075C9.19958 16.6146 9.12582 16.5043 9.07549 16.3829C9.02517 16.2615 8.99927 16.1314 8.99927 16C8.99927 15.8686 9.02517 15.7385 9.07549 15.6171C9.12582 15.4957 9.19958 15.3854 9.29255 15.2925L19.2926 5.29251C19.4802 5.10487 19.7347 4.99945 20.0001 4.99945C20.2654 4.99945 20.5199 5.10487 20.7076 5.29251C20.8952 5.48015 21.0006 5.73464 21.0006 6.00001C21.0006 6.26537 20.8952 6.51987 20.7076 6.70751L11.4138 16L20.7076 25.2925Z" fill=""></path>
+                  </svg>
+                  <p class="font-Manrope font-normal text-black text-base" title="">2024</p>
+                </button>
+                <p class="font-Manrope font-normal text-black text-lg text-center" titleHeader="">2025</p>
+                <button class="flex items-center gap-2 border-2 border-primary px-4 py-2 rounded-lg cursor-pointer" type="button" btn-year="next"> 
+                  <p class="font-Manrope font-normal text-black text-base" title="">2026</p>
+                  <svg class="fill-black" width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22.7074 16.7075L12.7074 26.7075C12.6145 26.8004 12.5042 26.8741 12.3828 26.9244C12.2614 26.9747 12.1313 27.0006 11.9999 27.0006C11.8686 27.0006 11.7384 26.9747 11.617 26.9244C11.4957 26.8741 11.3854 26.8004 11.2924 26.7075C11.1995 26.6146 11.1258 26.5043 11.0756 26.3829C11.0253 26.2615 10.9994 26.1314 10.9994 26C10.9994 25.8686 11.0253 25.7385 11.0756 25.6171C11.1258 25.4957 11.1995 25.3854 11.2924 25.2925L20.5862 16L11.2924 6.70751C11.1048 6.51987 10.9994 6.26537 10.9994 6.00001C10.9994 5.73464 11.1048 5.48015 11.2924 5.29251C11.4801 5.10487 11.7346 4.99945 11.9999 4.99945C12.2653 4.99945 12.5198 5.10487 12.7074 5.29251L22.7074 15.2925C22.8004 15.3854 22.8742 15.4957 22.9245 15.6171C22.9748 15.7385 23.0007 15.8686 23.0007 16C23.0007 16.1314 22.9748 16.2615 22.9245 16.3829C22.8742 16.5043 22.8004 16.6146 22.7074 16.7075Z" fill=""></path>
+                  </svg>
+                </button>
+              </div>
+              <div class="grid grid-cols-4 gap-4 w-max min-h-[40rem]" calendar="">
+                <div class="flex flex-col gap-4 w-56">
+                  <p class="font-Manrope font-normal text-lg text-gray-400 text-center">Январь</p>
+                  <div class="grid grid-cols-7 gap-2 min-w-28" month="1"></div>
+                </div>
+                <div class="flex flex-col gap-4 w-56">
+                  <p class="font-Manrope font-normal text-lg text-gray-400 text-center">Февраль</p>
+                  <div class="grid grid-cols-7 gap-2 min-w-28" month="2"></div>
+                </div>
+                <div class="flex flex-col gap-4 w-56">
+                  <p class="font-Manrope font-normal text-lg text-gray-400 text-center">Март</p>
+                  <div class="grid grid-cols-7 gap-2 min-w-28" month="3"></div>
+                </div>
+                <div class="flex flex-col gap-4 w-56">
+                  <p class="font-Manrope font-normal text-lg text-gray-400 text-center">Апрель</p>
+                  <div class="grid grid-cols-7 gap-2 min-w-28" month="4"></div>
+                </div>
+                <div class="flex flex-col gap-4 w-56">
+                  <p class="font-Manrope font-normal text-lg text-gray-400 text-center">Май</p>
+                  <div class="grid grid-cols-7 gap-2 min-w-28" month="5"></div>
+                </div>
+                <div class="flex flex-col gap-4 w-56">
+                  <p class="font-Manrope font-normal text-lg text-gray-400 text-center">Июнь</p>
+                  <div class="grid grid-cols-7 gap-2 min-w-28" month="6"></div>
+                </div>
+                <div class="flex flex-col gap-4 w-56">
+                  <p class="font-Manrope font-normal text-lg text-gray-400 text-center">Июль</p>
+                  <div class="grid grid-cols-7 gap-2 min-w-28" month="7"></div>
+                </div>
+                <div class="flex flex-col gap-4 w-56">
+                  <p class="font-Manrope font-normal text-lg text-gray-400 text-center">Август</p>
+                  <div class="grid grid-cols-7 gap-2 min-w-28" month="8"></div>
+                </div>
+                <div class="flex flex-col gap-4 w-56">
+                  <p class="font-Manrope font-normal text-lg text-gray-400 text-center">Сентябрь</p>
+                  <div class="grid grid-cols-7 gap-2 min-w-28" month="9"></div>
+                </div>
+                <div class="flex flex-col gap-4 w-56">
+                  <p class="font-Manrope font-normal text-lg text-gray-400 text-center">Октябрь</p>
+                  <div class="grid grid-cols-7 gap-2 min-w-28" month="10"></div>
+                </div>
+                <div class="flex flex-col gap-4 w-56">
+                  <p class="font-Manrope font-normal text-lg text-gray-400 text-center">Ноябрь</p>
+                  <div class="grid grid-cols-7 gap-2 min-w-28" month="11"></div>
+                </div>
+                <div class="flex flex-col gap-4 w-56">
+                  <p class="font-Manrope font-normal text-lg text-gray-400 text-center">Декабрь</p>
+                  <div class="grid grid-cols-7 gap-2 min-w-28" month="12"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-4 w-full p-4 rounded-lg shadow-md bg-white">
+                <p class="font-Manrope font-normal text-lg text-black ">Легенда</p>
+                <div class="flex flex-col gap-4">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 border border-gray-200 rounded-md flex items-center justify-center" style="background: linear-gradient(to right, rgb(255, 141, 0) 50%, rgb(38, 209, 227) 50%)">
+                      <p class="font-Manrope font-normal text-sm cursor-default text-white">12</p>
+                    </div>
+                    <p class="font-Manrope font-normal text-base text-black">- дни пересекаются у 2-х сотрудников</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 border border-gray-200 rounded-md flex items-center justify-center " style="background: conic-gradient(rgb(41, 211, 78) 0%, rgb(41, 211, 78) 33.33%, rgb(241, 216, 30) 33.33%, rgb(241, 216, 30) 66.66%, rgb(96, 125, 139) 66.66%, rgb(96, 125, 139) 100%)">
+                      <p class="font-Manrope font-normal text-sm cursor-default text-white">12</p>
+                    </div>
+                    <p class="font-Manrope font-normal text-base text-black">- дни пересекаются у 3-х сотрудников.</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 border border-gray-200 rounded-md flex items-center justify-center bg-red-500">
+                      <p class="font-Manrope font-normal text-sm cursor-default text-white">12</p>
+                    </div>
+                    <p class="font-Manrope font-normal text-base text-black">- дни с пересекающими отпусками от 4 сотрудников.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col h-full gap-4 w-full" widgets="">
+              <div class="flex flex-col gap-4 min-w-80 w-full h-full p-4 rounded-lg shadow-md bg-white">
+                <p class="font-Manrope font-normal text-lg text-black ">Сотрудники</p>
+                <div class="pr-4 h-auto overflow-y-auto flex flex-col gap-4 scrollbar scrollbar-w-2 scrollbar-h-2 scrollbar-thumb-primary scrollbar-thumb-rounded-lg scrollbar-track-rounded-lg scrollbar-track-gray-200" data-users="">
+                  <template>
+                    <div class="cursor-pointer relative w-full border-b border-gray-200 pb-2 flex flex-col gap-2" data-usercard="">
+                      <div class="grid xs:grid-cols-[auto_1fr] 3xl:grid-cols-[auto_1fr_9rem] items-center gap-4 ">
+                        <div class="relative"><img class="rounded-full w-12 h-max aspect-square shrink-0" src="" field="photo" alt="" srcset="">
+                          <div class="w-4 h-4 border border-gray-200 rounded-md absolute right-0 bottom-0 hidden" data-color=""></div>
+                        </div>
+                        <div class="xs:flex xs:flex-wrap 3xl:grid 3xl:grid-cols-[12rem_1fr] items-center gap-2">
+                          <div class="flex flex-col w-auto">
+                            <p class="font-Manrope font-normal text-black text-base " field="fio"></p>
+                            <p class="font-Manrope font-normal text-sm text-gray-400 " field="jobTitle"></p>
+                          </div>
+                          <div class="xs:flex 3xl:grid xs:flex-wrap 3xl:grid-cols-4 gap-x-3 gap-y-2 w-auto " date-periods=""></div>
+                        </div>
+                        <div class="flex xs:col-span-2 xs:flex-row-reverse xs:justify-between 3xl:flex-col 3xl:col-span-1 3xl:justify-start " field="detail">
+                          <p class="font-Manrope font-semibold text-primary text-base text-end" data-count="">0 дн</p>
+                        </div>
+                      </div>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="./src/libs/tooltip/popper.min.js"></script>
+    <script src="./src/libs/tooltip/tippy-bundle.umd.min.js"></script>
+    <script src="./src/db/users.js"></script>
+    <script src="./src/db/departments.js"></script>
+    <script src="./src/db/years.js"></script>
+    <script src="./src/db/colors.js"></script>
+    <script src="./src/db/status.js"></script>
+    <script src="./src/modules/dialogManager.js"></script>
+    <script src="./src/modules/selects.js"></script>
+    <script src="./src/js/managerCard/index.js"></script>
+  </body>
+</html>
