@@ -375,6 +375,7 @@ class DialogManager {
             document.addEventListener('touchend', () => {
                 isDragging = false;
             });
+
             if (close !== null) {
                 close.addEventListener('click', () => {
                     dialog.close()
